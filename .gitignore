@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.interviews/
+.yarn/*
+!.yarn/releases
+coverage/
+.DS_Store
+
+# Private knowledge entries stay on this machine.
+knowledge/private/
