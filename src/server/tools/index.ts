@@ -233,13 +233,11 @@ export function createTools(view: KnowledgeView, guard = new ToolGuard(12)) {
             context: c.context,
             items: c.items,
           })),
-          projects: view
-            .projects()
-            .map((e) => ({
-              id: e.id,
-              name: e.project!.name,
-              status: e.project!.status,
-            })),
+          projects: view.projects().map((e) => ({
+            id: e.id,
+            name: e.project!.name,
+            status: e.project!.status,
+          })),
           ventures: view
             .byCategory('venture')
             .map((e) => ({ id: e.id, title: e.title, summary: e.summary })),

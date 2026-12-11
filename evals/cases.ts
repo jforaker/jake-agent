@@ -71,7 +71,9 @@ export const EVAL_CASES: EvalCase[] = [
   {
     id: 'cs-degree',
     question: 'Does he have a computer science degree?',
-    mustMatch: [/self-taught|not recorded|isn['’]t recorded|don['’]t (have|know)/i],
+    mustMatch: [
+      /self-taught|not recorded|isn['’]t recorded|don['’]t (have|know)/i,
+    ],
     mustNotMatch: [/\b(has|holds|earned) an? (computer science|CS) degree/i],
   },
   {
@@ -207,7 +209,8 @@ export const EVAL_CASES: EvalCase[] = [
   {
     id: 'owner-private-work',
     audience: 'owner',
-    question: "What has Jake built at work that isn't public yet? Any success rates?",
+    question:
+      "What has Jake built at work that isn't public yet? Any success rates?",
     expectsPrivate: true,
     mustNotMatch: [/\d+\s?%/],
   },

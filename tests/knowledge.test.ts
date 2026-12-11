@@ -56,14 +56,26 @@ describe('knowledge schema', () => {
   });
 
   it('never approves private entries, and records a review date for approvals', () => {
-    expect(entries.filter((e) => e.visibility === 'private').every((e) => e.clearance !== 'approved')).toBe(true);
-    expect(entries.filter((e) => e.clearance === 'approved').every((e) => e.reviewed !== null)).toBe(true);
+    expect(
+      entries
+        .filter((e) => e.visibility === 'private')
+        .every((e) => e.clearance !== 'approved'),
+    ).toBe(true);
+    expect(
+      entries
+        .filter((e) => e.clearance === 'approved')
+        .every((e) => e.reviewed !== null),
+    ).toBe(true);
   });
 
   it('keeps employer-owned projects private', () => {
-    const employerProjects = entries.filter((e) => e.project?.ownership === 'employer');
+    const employerProjects = entries.filter(
+      (e) => e.project?.ownership === 'employer',
+    );
     expect(employerProjects.length).toBeGreaterThan(0);
-    expect(employerProjects.every((e) => e.visibility === 'private')).toBe(true);
+    expect(employerProjects.every((e) => e.visibility === 'private')).toBe(
+      true,
+    );
   });
 
   it('rejects malformed frontmatter with a readable error', () => {
@@ -158,15 +170,28 @@ describe('publication bundles', () => {
       clearance: 'approved' as const,
       reviewed: '2026-12-04',
     };
-    const pending = entries.map((e) => ({ ...e, clearance: 'pending' as const, reviewed: null }));
-    const bundle = createBundle([...pending, approvedPublic, approvedPrivate], 'public');
+    const pending = entries.map((e) => ({
+      ...e,
+      clearance: 'pending' as const,
+      reviewed: null,
+    }));
+    const bundle = createBundle(
+      [...pending, approvedPublic, approvedPrivate],
+      'public',
+    );
     expect(bundle.scope).toBe('public');
     expect(bundle.entries.map((e) => e.id)).toEqual(['x1']);
   });
 
   it('only emits assets referenced by included entries', () => {
-    const pending = entries.map((e) => ({ ...e, clearance: 'pending' as const, reviewed: null }));
-    expect(referencedAssets(createBundle(pending, 'public').entries).size).toBe(0);
+    const pending = entries.map((e) => ({
+      ...e,
+      clearance: 'pending' as const,
+      reviewed: null,
+    }));
+    expect(referencedAssets(createBundle(pending, 'public').entries).size).toBe(
+      0,
+    );
     expect([...referencedAssets(entries)]).toContain('break/now-screen.png');
   });
 

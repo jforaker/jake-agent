@@ -30,7 +30,18 @@ evidence:
     label: Jake's LinkedIn experience section (screenshot shared by Jake)
   - kind: document
     label: Jake's resume from 2011 (shared by Jake)
-related: [brainscape, cnn, jakt, chalkable, before-software, philosophy, strengths, limitations, small-currents]
+related:
+  [
+    brainscape,
+    cnn,
+    jakt,
+    chalkable,
+    before-software,
+    philosophy,
+    strengths,
+    limitations,
+    small-currents,
+  ]
 profile:
   name: Jake Foraker
   positioning: Creative Software Engineer — someone who identifies problems, connects technologies, builds useful products and operates across traditional engineering boundaries.
@@ -39,7 +50,7 @@ profile:
     organization: Brainscape
   background:
     - Self-taught software engineer who started with HTML and CSS.
-    - "Work history, all in New York City: Web Developer at Chalkable (Apr 2012 – Sep 2014), Web Developer at JAKT (Sep 2014 – Aug 2016), Senior Web Developer at CNN Digital (Oct 2016 – Oct 2020), Lead Mobile Engineer at Brainscape (Jan 2021 – present)."
+    - 'Work history, all in New York City: Web Developer at Chalkable (Apr 2012 – Sep 2014), Web Developer at JAKT (Sep 2014 – Aug 2016), Senior Web Developer at CNN Digital (Oct 2016 – Oct 2020), Lead Mobile Engineer at Brainscape (Jan 2021 – present).'
     - Professional work centres on React Native, mobile architecture, technical leadership and the full mobile delivery lifecycle.
   themes:
     - I build software. I also build systems that make building software better.

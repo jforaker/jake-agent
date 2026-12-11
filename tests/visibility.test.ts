@@ -4,7 +4,12 @@ import { resolveConfig } from '../src/server/config.ts';
 import { canView, isPublished } from '../src/server/knowledge/visibility.ts';
 import { createTools } from '../src/server/tools/index.ts';
 import { KnowledgeView } from '../src/server/knowledge/view.ts';
-import { PRIVATE_FIXTURE_ID, PRIVATE_MARKERS, entries, viewFor } from './support/helpers.ts';
+import {
+  PRIVATE_FIXTURE_ID,
+  PRIVATE_MARKERS,
+  entries,
+  viewFor,
+} from './support/helpers.ts';
 
 const run = async (
   tools: ReturnType<typeof createTools>,
@@ -37,7 +42,9 @@ describe('visibility policy', () => {
   });
 
   it('public view holds exactly the approved public entries', () => {
-    const published = entries.filter((e) => e.visibility === 'public' && e.clearance === 'approved');
+    const published = entries.filter(
+      (e) => e.visibility === 'public' && e.clearance === 'approved',
+    );
     expect(viewFor('public').size).toBe(published.length);
     expect(viewFor('public').has(PRIVATE_FIXTURE_ID)).toBe(false);
   });
@@ -46,11 +53,20 @@ describe('visibility policy', () => {
     // Point a public entry's evidence at the private fixture, as an author might.
     const linked = entries.map((e) =>
       e.id === 'capabilities'
-        ? { ...e, capabilities: e.capabilities!.map((c, i) => (i === 0 ? { ...c, evidence: [...c.evidence, PRIVATE_FIXTURE_ID] } : c)) }
+        ? {
+            ...e,
+            capabilities: e.capabilities!.map((c, i) =>
+              i === 0
+                ? { ...c, evidence: [...c.evidence, PRIVATE_FIXTURE_ID] }
+                : c,
+            ),
+          }
         : e,
     );
     const evidence = (audience: 'preview' | 'owner') =>
-      new KnowledgeView(linked, audience).get('capabilities')!.capabilities!.flatMap((c) => c.evidence);
+      new KnowledgeView(linked, audience)
+        .get('capabilities')!
+        .capabilities!.flatMap((c) => c.evidence);
     expect(evidence('preview')).not.toContain(PRIVATE_FIXTURE_ID);
     expect(evidence('owner')).toContain(PRIVATE_FIXTURE_ID);
   });
@@ -94,7 +110,8 @@ describe('private content never reaches non-owner tools', () => {
     [
       'search_knowledge',
       {
-        query: 'quillfeather harbour relay private fixture employer internal tool',
+        query:
+          'quillfeather harbour relay private fixture employer internal tool',
         category: null,
         limit: 8,
       },
@@ -120,10 +137,7 @@ describe('private content never reaches non-owner tools', () => {
     ['inspect_project', { id: PRIVATE_FIXTURE_ID }],
     ['get_professional_profile', {}],
     ['render_project', { id: PRIVATE_FIXTURE_ID }],
-    [
-      'render_architecture',
-      { projectId: PRIVATE_FIXTURE_ID, diagramId: null },
-    ],
+    ['render_architecture', { projectId: PRIVATE_FIXTURE_ID, diagramId: null }],
     [
       'render_process',
       { projectId: PRIVATE_FIXTURE_ID, processId: 'pipeline' },

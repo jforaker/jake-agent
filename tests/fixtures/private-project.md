@@ -4,7 +4,15 @@ title: Quillfeather harbour relay (private test fixture)
 category: project
 kind: fact
 summary: A fictional private project used only by tests. Its distinctive words (quillfeather, harbour relay) must never appear in non-owner tool output.
-tags: [quillfeather, harbour relay, private fixture, confidential, internal tool, employer]
+tags:
+  [
+    quillfeather,
+    harbour relay,
+    private fixture,
+    confidential,
+    internal tool,
+    employer,
+  ]
 visibility: private
 clearance: pending
 verification: owner-stated
@@ -44,8 +52,20 @@ project:
       groups:
         - { id: relay, label: Harbour relay }
       nodes:
-        - { id: engine, label: Quillfeather engine, group: relay, kind: process, detail: Routes harbour relay messages. }
-        - { id: review, label: Quillfeather review, group: relay, kind: human, detail: Reviews proposals. }
+        - {
+            id: engine,
+            label: Quillfeather engine,
+            group: relay,
+            kind: process,
+            detail: Routes harbour relay messages.,
+          }
+        - {
+            id: review,
+            label: Quillfeather review,
+            group: relay,
+            kind: human,
+            detail: Reviews proposals.,
+          }
       edges:
         - { from: engine, to: review }
 ---

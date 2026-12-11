@@ -40,7 +40,15 @@ project:
   featured: false
   order: 12
   domains: [macOS utilities, Networking, Product design, Mobile]
-  stack: [Swift, SwiftUI, macOS 14+, NWPathMonitor, networkQuality, Expo / React Native (paused mobile app)]
+  stack:
+    [
+      Swift,
+      SwiftUI,
+      macOS 14+,
+      NWPathMonitor,
+      networkQuality,
+      Expo / React Native (paused mobile app),
+    ]
   highlights:
     - Routine checks combine network path changes, ICMP pings to the router, Cloudflare and Google, a DNS lookup and small HTTPS requests. Each is recorded separately, so failed pings alone aren't read as an outage.
     - Speed tests use Apple's networkQuality tool, with download and upload measured separately by default. Raw output is kept for verification, and a network change mid-test discards the result.

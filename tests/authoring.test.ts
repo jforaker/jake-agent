@@ -32,7 +32,12 @@ const proposal = (overrides: Partial<Proposal> = {}): Proposal => ({
 });
 
 // Start from a pending copy so these tests don't depend on the entry's current approval.
-const breakRaw = setClearance(readFileSync(join(KNOWLEDGE_DIR, 'projects/break.md'), 'utf8'), 'projects/break.md', 'pending', '2026-12-04');
+const breakRaw = setClearance(
+  readFileSync(join(KNOWLEDGE_DIR, 'projects/break.md'), 'utf8'),
+  'projects/break.md',
+  'pending',
+  '2026-12-04',
+);
 const readEntry = (id: string) =>
   id === 'break' ? { path: 'projects/break.md', raw: breakRaw } : null;
 
@@ -133,9 +138,9 @@ describe('knowledge authoring', () => {
   });
 
   it('cannot approve private entries', () => {
-    expect(() => setClearance(privateFixtureRaw, 'x.md', 'approved', '2026-12-05')).toThrow(
-      /private/,
-    );
+    expect(() =>
+      setClearance(privateFixtureRaw, 'x.md', 'approved', '2026-12-05'),
+    ).toThrow(/private/);
   });
 });
 

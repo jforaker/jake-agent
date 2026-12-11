@@ -39,35 +39,35 @@ category: project
 kind: fact
 summary: One to three sentences, at most 500 characters. Include the status and anything not claimed, such as "not on the App Store".
 tags: [lowercase, terms, people, would, search, for]
-visibility: public          # private if employer-owned or Jake says so
-clearance: pending          # always pending; Jake approves
-verification: evidenced     # backed by the repository
-updated: YYYY-MM-DD         # today
+visibility: public # private if employer-owned or Jake says so
+clearance: pending # always pending; Jake approves
+verification: evidenced # backed by the repository
+updated: YYYY-MM-DD # today
 evidence:
-  - kind: repository        # asset | repository | link | owner-statement | document
+  - kind: repository # asset | repository | link | owner-statement | document
     label: Example source repository and README
-    ref: https://github.com/...   # only if the repository is public; otherwise omit ref
-related: []                 # leave empty; links are added on import
+    ref: https://github.com/... # only if the repository is public; otherwise omit ref
+related: [] # leave empty; links are added on import
 project:
   name: Example
   tagline: A short line.
-  status: prototype         # concept | prototype | mvp | internal-tool | shipped
+  status: prototype # concept | prototype | mvp | internal-tool | shipped
   statusDetail: What exists and how it's run or distributed. Be exact.
-  ownership: independent    # independent | employer
+  ownership: independent # independent | employer
   featured: false
   domains: [Area, Area]
   stack: [Technology, Technology]
-  highlights:               # concrete and evidenced
+  highlights: # concrete and evidenced
     - ...
-  demonstrates:             # what it shows about Jake as an engineer
+  demonstrates: # what it shows about Jake as an engineer
     - ...
   limitations:
     - ...
   media:
-    - asset: example-app/main-screen.png   # <id>/<file>, relative to the assets folder
+    - asset: example-app/main-screen.png # <id>/<file>, relative to the assets folder
       alt: What the image shows.
       caption: Optional context. Say if the values shown are sample data.
-  diagrams:                 # optional; at most 24 nodes and 48 edges
+  diagrams: # optional; at most 24 nodes and 48 edges
     - id: system
       title: How it works
       groups:
@@ -77,7 +77,7 @@ project:
         - { id: ui, label: UI, group: app, kind: client, detail: What it does. }
       edges:
         - { from: ui, to: api, label: optional }
-  decisions:                # optional
+  decisions: # optional
     - id: kebab-case-id
       title: ...
       context: ...
@@ -86,7 +86,7 @@ project:
       alternatives:
         - { option: ..., tradeoff: ... }
       consequences: [...]
-  processes:                # optional; at most 16 steps
+  processes: # optional; at most 16 steps
     - id: kebab-case-id
       title: ...
       steps:

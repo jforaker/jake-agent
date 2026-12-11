@@ -39,14 +39,21 @@ project:
   featured: false
   order: 10
   domains: [Applied AI, Autonomous agents, Developer tooling, Observability]
-  stack: [TypeScript, Node.js, OpenAI Responses API, Daytona sandboxes, SQLite (node:sqlite)]
+  stack:
+    [
+      TypeScript,
+      Node.js,
+      OpenAI Responses API,
+      Daytona sandboxes,
+      SQLite (node:sqlite),
+    ]
   highlights:
     - Each named "Wanderer" gets its own private, persistent Daytona sandbox. Later runs start with fresh model context but find whatever files earlier runs left behind.
     - No task, planner or memory pipeline. The tools are a shell and a bounded public-resource downloader, plus optional hosted web search.
     - Every run is recorded in local SQLite. That covers the streamed model output, every shell call and its full output, and before/after manifests of the workspace with content hashes.
     - Hard limits on run time, turns, tokens, command time and tool output. A token budget checks the exact input size before every model request.
-    - "`wander site` exports run history as a static HTML journal that needs no server or JavaScript."
-    - "The downloader rejects private and loopback addresses, pins DNS answers, and never overwrites files."
+    - '`wander site` exports run history as a static HTML journal that needs no server or JavaScript.'
+    - 'The downloader rejects private and loopback addresses, pins DNS answers, and never overwrites files.'
   demonstrates:
     - Applied AI infrastructure built around observation and safety limits rather than prompts alone
     - Careful lifecycle engineering — cleanup, interruption, locking and recovery

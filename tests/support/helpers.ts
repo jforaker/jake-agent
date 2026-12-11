@@ -37,5 +37,8 @@ export const PRIVATE_MARKERS = [
   /harbour relay/i,
   ...entries
     .filter((e) => e.visibility === 'private')
-    .flatMap((e) => [new RegExp(escape(e.id)), new RegExp(escape(e.title), 'i')]),
+    .flatMap((e) => [
+      new RegExp(escape(e.id)),
+      new RegExp(escape(e.title), 'i'),
+    ]),
 ];
