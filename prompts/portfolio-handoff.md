@@ -117,6 +117,10 @@ Check that:
 - every diagram edge points to an existing node id
 - every node's group exists
 
-Then print:
+Then end your final message with exactly this, filling in the real absolute path, so Jake can copy the message and send it in a jake-agent session:
 
-> Portfolio handoff ready: <absolute path to docs/portfolio>
+Portfolio handoff ready. Send this in jake-agent:
+
+```text
+Ingest <absolute path to docs/portfolio>
+```

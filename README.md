@@ -49,7 +49,7 @@ browser (React SPA)                     Cloudflare Worker (src/server/worker.ts)
 | Agent loop       | `src/server/agent/run.ts`                             | AI SDK `streamText`, max 6 steps, max 12 tool calls per turn, duplicate-call rejection, and a forced text-only final step. Reasoning is never streamed to the client.                                                          |
 | Model provider   | `src/server/providers/openai.ts`                      | `@ai-sdk/openai` (Responses API) with `store: false`.                                                                                                                                                                          |
 | Generative UI    | `src/shared/components.ts` → `src/client/generative/` | One Zod schema per component is shared by server and client. The server builds payloads from knowledge; the client validates again before rendering.                                                                           |
-| UI               | `src/client/`                                         | React 19, plain CSS, Instrument Sans + JetBrains Mono.                                                                                                                                                                         |
+| UI               | `src/client/`                                         | React 19, plain CSS on Small Currents tokens (`small-currents-design/auto.css`, Paper and Night), Barlow + IBM Plex Mono + Cutive Mono.                                                                                                                                                                         |
 
 ## Environment configuration
 
@@ -128,6 +128,40 @@ yarn interview --save-transcript    # also writes .interviews/<date>.json (gitig
 4. You review each proposal with its diff, accept or reject, then confirm before anything is written.
 
 New entries are always `visibility: private`, `clearance: pending`, `verification: owner-stated`. Projects can't be created this way, since they carry structured data that needs hand-authoring. Nothing reaches the public site until you flip visibility and run `yarn knowledge approve`.
+
+## Adding a project from another repo (portfolio handoff)
+
+[`prompts/portfolio-handoff.md`](prompts/portfolio-handoff.md) is a prompt you give a coding agent inside another project. The agent documents that project in its own `docs/` folder and writes a draft knowledge entry, with screenshots, in `docs/portfolio/`. You then bring that folder back here.
+
+**1. Run the prompt in the other repo.** Copy the prompt to the clipboard (`pbcopy` puts it on the clipboard):
+
+```bash
+pbcopy < prompts/portfolio-handoff.md   # from this repo's root
+```
+
+In the Claude desktop app, open the Code tab and start a new session with the other project's folder as its working folder. Paste the prompt (⌘V) as the first message and send it.
+
+From a terminal, the CLI equivalent (run in the other project's folder) is `claude "$(cat /path/to/jake-agent/prompts/portfolio-handoff.md)"`.
+
+The agent asks what the code can't tell it (who owns it, whether it's released, what to leave out), then writes:
+
+- `docs/README.md`, `docs/architecture.md`, `docs/decisions.md` and `docs/screenshots/`
+- `docs/portfolio/<id>.md`, a draft entry in this project's frontmatter format
+- `docs/portfolio/assets/<id>/`, the screenshots the entry uses
+
+It finishes with a code block holding the exact message to send back here (`Ingest <path>`), ready to copy.
+
+**2. Import it here.** Start a session in this repo's folder (or reuse one) and send:
+
+> Ingest /path/to/other-project/docs/portfolio
+
+The import:
+
+1. Copies the entry into `knowledge/projects/` and its images into `knowledge/assets/<id>/`. Employer-owned work goes in `knowledge/private/` instead.
+2. Removes claims that aren't backed by the source, fills in `related` links, and keeps `clearance: pending`.
+3. Runs `yarn knowledge check` and `yarn check`.
+
+**3. Publish.** Review the entry, then run `yarn knowledge approve <id>` and `yarn deploy`.
 
 ## Tools
 
