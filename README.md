@@ -129,6 +129,40 @@ yarn interview --save-transcript    # also writes .interviews/<date>.json (gitig
 
 New entries are always `visibility: private`, `clearance: pending`, `verification: owner-stated`. Projects can't be created this way, since they carry structured data that needs hand-authoring. Nothing reaches the public site until you flip visibility and run `yarn knowledge approve`.
 
+## Adding a project from another repo (portfolio handoff)
+
+[`prompts/portfolio-handoff.md`](prompts/portfolio-handoff.md) is a prompt you give a coding agent inside another project. The agent documents that project in its own `docs/` folder and writes a draft knowledge entry, with screenshots, in `docs/portfolio/`. You then bring that folder back here.
+
+**1. Run the prompt in the other repo.** Copy the prompt to the clipboard (`pbcopy` puts it on the clipboard):
+
+```bash
+pbcopy < prompts/portfolio-handoff.md   # from this repo's root
+```
+
+In the Claude desktop app, open the Code tab and start a new session with the other project's folder as its working folder. Paste the prompt (⌘V) as the first message and send it.
+
+From a terminal, the CLI equivalent (run in the other project's folder) is `claude "$(cat /path/to/jake-agent/prompts/portfolio-handoff.md)"`.
+
+The agent asks what the code can't tell it (who owns it, whether it's released, what to leave out), then writes:
+
+- `docs/README.md`, `docs/architecture.md`, `docs/decisions.md` and `docs/screenshots/`
+- `docs/portfolio/<id>.md`, a draft entry in this project's frontmatter format
+- `docs/portfolio/assets/<id>/`, the screenshots the entry uses
+
+It finishes with a code block holding the exact message to send back here (`Ingest <path>`), ready to copy.
+
+**2. Import it here.** Start a session in this repo's folder (or reuse one) and send:
+
+> Ingest /path/to/other-project/docs/portfolio
+
+The import:
+
+1. Copies the entry into `knowledge/projects/` and its images into `knowledge/assets/<id>/`. Employer-owned work goes in `knowledge/private/` instead.
+2. Removes claims that aren't backed by the source, fills in `related` links, and keeps `clearance: pending`.
+3. Runs `yarn knowledge check` and `yarn check`.
+
+**3. Publish.** Review the entry, then run `yarn knowledge approve <id>` and `yarn deploy`.
+
 ## Tools
 
 All tools run on the server and validate input with Zod. Optional parameters are nullable (OpenAI strict mode).
