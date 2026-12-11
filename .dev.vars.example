@@ -1,0 +1,20 @@
+# Local development configuration. `yarn dev` copies this to .dev.vars on first run.
+# .dev.vars is gitignored. Never commit real credentials.
+
+# OpenAI credentials stay server-side (Worker env). Leave empty to run in labelled fixture mode.
+OPENAI_API_KEY=
+
+# Any OpenAI Responses model that supports tool calling. Default: gpt-6.1-sol
+OPENAI_MODEL=gpt-6.1-sol
+
+# Optional: none | low | medium | high. Ignored for models that do not support it.
+OPENAI_REASONING_EFFORT=low
+
+# Owner/preview audiences are only honoured when ENVIRONMENT=development.
+ENVIRONMENT=development
+
+# Which knowledge the agent may retrieve:
+#   public  - only entries with visibility: public AND clearance: approved (what production serves)
+#   preview - public entries that are pending review (test the public experience before approving)
+#   owner   - everything, including private entries. Local only.
+AGENT_AUDIENCE=preview
