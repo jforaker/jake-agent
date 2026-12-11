@@ -18,7 +18,7 @@ tags:
     rate limits,
     small tools,
     design system,
-    scratch studios,
+    small currents,
     independent,
   ]
 visibility: public
@@ -40,14 +40,15 @@ project:
   featured: false
   order: 11
   domains: [macOS utilities, Applied AI, Product design]
-  stack: [Swift, SwiftUI, macOS 14+, Swift Package Manager, Codex CLI, Claude CLI]
+  stack:
+    [Swift, SwiftUI, macOS 14+, Swift Package Manager, Codex CLI, Claude CLI]
   highlights:
     - Shows session and weekly usage remaining for Codex and Claude in a menu bar popover.
     - Reads usage through each CLI's own interface, running as the signed-in user. It never collects, copies or stores credentials, and sends no prompts.
     - Refreshes on launch, every five minutes, after wake and on demand. A failed refresh keeps the last reading with its original timestamp instead of inventing a new one.
     - Paper and Night appearances follow the system, with a menu bar dot showing the lowest reading across providers.
     - Built on Jake's shared SmallCurrentsDesign Swift package for colours, type and quota thresholds.
-    - "A `--diagnose` mode performs real reads and prints only percentages, with no account details."
+    - 'A `--diagnose` mode performs real reads and prints only percentages, with no account details.'
   demonstrates:
     - Small, focused native tools that remove everyday friction
     - Careful handling of credentials and stale data
@@ -58,7 +59,7 @@ project:
     - API-key accounts may not report subscription limits.
 ---
 
-Gauge is a native macOS menu bar app that shows how much of your Codex and Claude subscription usage remains. Its README labels it "SS–04 · AI usage · by Scratch Studios".
+Gauge is a native macOS menu bar app that shows how much of your Codex and Claude subscription usage remains. Its README labels it "SS–04 · AI usage · by Small Currents".
 
 ## Problem
 

@@ -214,7 +214,6 @@ Notes:
 - No conversation logging. Errors log only the error type. OpenAI is called with `store: false`.
 - Employer-owned projects are `visibility: private`, carry no metrics, and are gitignored. The tooling refuses to approve private entries.
 - BREAK is described as a working MVP that is not publicly distributed. Screenshot values are labelled historical. No live surf data in Phase 1.
-- Scratch Studios and Small Currents are not treated as interchangeable.
 - No employment dates, team sizes or performance metrics are invented. Unknowns are recorded as unknowns.
 
 ## Why not the Cloudflare Agents SDK (yet)

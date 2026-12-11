@@ -45,7 +45,7 @@ project:
   status: mvp
   statusDetail: Working MVP with live upstream data integration and end-to-end validation. Field calibration remains outstanding.
   ownership: independent
-  maintainer: jforaker / Scratch Studios, with cloud coding agents
+  maintainer: jforaker / Small Currents, with cloud coding agents
   featured: true
   order: 1
   domains:
@@ -236,7 +236,7 @@ BREAK is a surf conditions instrument. It helps someone immediately understand h
 
 The product philosophy: **the phone should be a calm, precise instrument, while the server owns every surf interpretation.**
 
-It is maintained by jforaker / Scratch Studios with cloud coding agents. Scratch Studios and Small Currents are separate names; do not treat them as interchangeable.
+It is maintained by jforaker / Small Currents with cloud coding agents.
 
 ## Problem
 
