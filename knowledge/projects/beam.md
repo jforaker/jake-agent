@@ -25,9 +25,9 @@ tags:
   ]
 visibility: public
 clearance: approved
-reviewed: 2026-12-04
+reviewed: 2026-12-11
 verification: owner-stated
-updated: 2026-12-04
+updated: 2026-12-11
 evidence:
   - kind: owner-statement
     label: BEAM project description written by Jake
@@ -122,3 +122,11 @@ It is a working prototype, not a commercially released product. It has not gener
 ## What it demonstrates
 
 Jake's willingness and ability to operate well outside his established professional specialty — from React Native into firmware and USB host communication — and get to a working result.
+
+## Motivation, challenges and division of work
+
+Jake deliberately keeps his laptop separate from his music gear. He uses hardware electronic instruments rather than a DAW, and making music is time to detach from the computer. Connecting the Digitakt to his laptop by USB to load samples interrupted that routine, prompting the idea for a wireless device he could leave plugged into the instrument.
+
+The hardest part was finding a programmable USB device that met the requirements for wireless sample transfers. Fine-tuning performance and capabilities then took substantial time and token usage with Fable on high-effort mode.
+
+Fable played a major role by writing C code, a language Jake said he had no experience with. Jake's role included auditing performance and capabilities. He also described soldering a battery unit to the device as a step he needed to take.
