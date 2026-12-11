@@ -1,4 +1,5 @@
 import type { AgentStatus } from '../../shared/api';
+import { ThemeToggle } from './ThemeToggle';
 
 const AUDIENCE_COPY: Record<
   AgentStatus['audience'],
@@ -58,6 +59,7 @@ export function StatusBar({
         >
           New conversation
         </button>
+        <ThemeToggle />
       </div>
     </header>
   );

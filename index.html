@@ -6,12 +6,27 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#191917" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#F6F5F1"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#111110"
+    />
     <meta
       name="description"
       content="JF Agent — an AI representative of Jake Foraker."
     />
+    <script>
+      const savedTheme = localStorage.getItem('small-currents-theme');
+      if (savedTheme === 'paper' || savedTheme === 'night') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>JF Agent</title>
   </head>

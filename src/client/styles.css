@@ -1,31 +1,33 @@
-/* JF Agent — warm graphite instrument. */
+/* JF Agent — a Small Currents studio surface.
+   Color tokens come from small-currents-design/auto.css (Paper by day,
+   Night by night, explicit data-theme still wins). This file only maps
+   the app's local names onto those tokens. JF Agent is a studio surface,
+   so its accent is survey; an accent is text, a 1px line or a dot only,
+   never a static button fill, card tint or background. */
 
 :root {
-  --ground: #191917;
-  --raised: #211f1c;
-  --raised-2: #282622;
-  --line: #35332d;
-  --line-soft: #2b2925;
-  --text: #e9e6dd;
-  --text-2: #c4c0b5;
-  --muted: #97938a;
-  --faint: #6d6a62;
-  --signal: #b4c58a;
-  --signal-dim: #7f8c60;
-  --signal-wash: rgba(180, 197, 138, 0.09);
-  --amber: #cbb26c;
-  --rose: #d48f8f;
+  --raised-2: color-mix(in srgb, var(--ink) 5%, var(--raised));
+  --line: var(--rule-strong);
+  --line-soft: var(--rule);
+  --text: var(--ink);
+  --text-2: var(--ink-soft);
+  --muted: var(--label);
+  --faint: color-mix(in srgb, var(--label) 72%, var(--ground));
+  --signal: var(--survey);
+  --signal-dim: color-mix(in srgb, var(--survey) 72%, var(--ink));
+  --signal-wash: var(--survey-wash);
+  --amber: var(--ochre);
+  --rose: var(--clay);
 
-  --sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  --sans: 'Barlow', 'SF Pro Text', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --mark: 'Cutive Mono', 'Courier New', monospace;
 
   --column: 720px;
   --wide: 900px;
-  --r-component: 6px;
-  --r-control: 5px;
-  --r-chip: 3px;
-
-  color-scheme: dark;
+  --r-component: 0;
+  --r-control: 7px;
+  --r-chip: 2px;
 }
 
 *,
@@ -64,8 +66,12 @@ button:disabled {
 }
 
 :focus-visible {
-  outline: 2px solid var(--signal);
-  outline-offset: 2px;
+  outline: 1px solid var(--signal);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--survey-wash);
 }
 
 code,
@@ -111,11 +117,12 @@ pre {
 }
 
 .statusbar__brand {
-  font-stretch: 82%;
-  font-weight: 560;
-  letter-spacing: -0.01em;
+  font-family: var(--mark);
+  font-size: 0.85rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
   opacity: 0;
-  transition: opacity 200ms ease;
+  transition: opacity 160ms ease-out;
 }
 
 .app.is-started .statusbar__brand {
@@ -131,7 +138,10 @@ pre {
 }
 
 .pill {
-  font-size: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--muted);
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -176,6 +186,56 @@ pre {
   opacity: 0.4;
 }
 
+.theme-toggle {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: color 160ms ease-out;
+}
+
+.theme-toggle:hover {
+  color: var(--signal);
+}
+
+.theme-toggle:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}
+
+.theme-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.theme-icon-night {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-icon-paper {
+    display: none;
+  }
+
+  :root:not([data-theme]) .theme-icon-night {
+    display: block;
+  }
+}
+
+:root[data-theme='night'] .theme-icon-paper {
+  display: none;
+}
+
+:root[data-theme='night'] .theme-icon-night {
+  display: block;
+}
+
 .banner {
   margin: 0;
   padding: 0.55rem clamp(1rem, 3vw, 1.75rem);
@@ -210,9 +270,8 @@ pre {
   margin: 0;
   font-size: clamp(3.4rem, 10vw, 6.25rem);
   line-height: 0.92;
-  font-weight: 520;
-  font-stretch: 75%;
-  letter-spacing: -0.035em;
+  font-weight: 300;
+  letter-spacing: -0.03em;
 }
 
 .empty__sub {
@@ -233,7 +292,7 @@ pre {
   stroke: var(--line);
   stroke-width: 1.25;
   vector-effect: non-scaling-stroke;
-  transition: stroke 300ms ease;
+  transition: stroke 160ms ease-out;
 }
 
 .trace.is-active path {
@@ -261,14 +320,14 @@ pre {
   padding: 0.7rem 0.2rem;
   color: var(--text-2);
   transition:
-    color 120ms ease,
-    padding-left 160ms ease;
+    color 160ms ease-out,
+    background-color 160ms ease-out;
 }
 
 .empty__prompts button:hover:not(:disabled),
 .empty__prompts button:focus-visible {
   color: var(--text);
-  padding-left: 0.6rem;
+  background: var(--raised);
 }
 
 .empty__prompts button::before {
@@ -294,7 +353,7 @@ pre {
 .composer {
   background: var(--raised);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-control);
   padding: 0.75rem 0.75rem 0.55rem 0.95rem;
   transition: border-color 150ms ease;
 }
@@ -342,17 +401,24 @@ pre {
 }
 
 .composer__button {
-  border: 0;
+  border: 1px solid var(--line);
   border-radius: var(--r-control);
   padding: 0.38rem 0.95rem;
   font-size: 0.85rem;
-  font-weight: 560;
+  font-weight: 500;
+  background: none;
+  color: var(--text);
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out;
+}
+
+.composer__button:hover:not(:disabled) {
   background: var(--signal);
-  color: #1d2112;
+  color: var(--ground);
 }
 
 .composer__button:disabled {
-  background: var(--raised-2);
   color: var(--faint);
 }
 
@@ -819,7 +885,7 @@ pre {
   border: 1px solid var(--line);
   border-radius: var(--r-component);
   padding: clamp(1rem, 2.5vw, 1.4rem);
-  animation: reveal 260ms ease-out;
+  animation: reveal 160ms ease-out;
 }
 
 @media (min-width: 1000px) {
@@ -954,7 +1020,6 @@ ul.gen__caveat {
 
 .project__name {
   font-size: 1.6rem !important;
-  font-stretch: 80%;
   font-weight: 560 !important;
   letter-spacing: -0.02em !important;
   line-height: 1.1;
@@ -1142,7 +1207,7 @@ ul.gen__caveat {
 }
 
 .diagram__band rect {
-  fill: rgba(255, 255, 255, 0.015);
+  fill: color-mix(in srgb, var(--ink) 2%, transparent);
   stroke: var(--line-soft);
   stroke-dasharray: 3 4;
 }
@@ -1320,7 +1385,6 @@ ul.gen__caveat {
   display: block;
   font-size: 1.15rem;
   font-weight: 560;
-  font-stretch: 82%;
   color: var(--text);
 }
 

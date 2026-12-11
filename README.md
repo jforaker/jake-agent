@@ -49,7 +49,7 @@ browser (React SPA)                     Cloudflare Worker (src/server/worker.ts)
 | Agent loop       | `src/server/agent/run.ts`                             | AI SDK `streamText`, max 6 steps, max 12 tool calls per turn, duplicate-call rejection, and a forced text-only final step. Reasoning is never streamed to the client.                                                          |
 | Model provider   | `src/server/providers/openai.ts`                      | `@ai-sdk/openai` (Responses API) with `store: false`.                                                                                                                                                                          |
 | Generative UI    | `src/shared/components.ts` → `src/client/generative/` | One Zod schema per component is shared by server and client. The server builds payloads from knowledge; the client validates again before rendering.                                                                           |
-| UI               | `src/client/`                                         | React 19, plain CSS, Instrument Sans + JetBrains Mono.                                                                                                                                                                         |
+| UI               | `src/client/`                                         | React 19, plain CSS on Small Currents tokens (`small-currents-design/auto.css`, Paper and Night), Barlow + IBM Plex Mono + Cutive Mono.                                                                                                                                                                         |
 
 ## Environment configuration
 
